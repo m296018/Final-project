@@ -1,11 +1,10 @@
 import pygame
 import math
- 
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, position):
         super().__init__()
-        self.org_image = pygame.image.load("robot1_gun.png") 
+        self.org_image = pygame.image.load("robot1_gun.png")
         self.reload_image = pygame.image.load("robot1_reload.png")
         self.image = self.org_image
         self.rect = self.image.get_rect(center=position)
@@ -14,7 +13,9 @@ class Player(pygame.sprite.Sprite):
         self.is_reloading = False
         self.reload_duration = 1.25
         self.reload_timer = 0
-
+        self.speed_x = 0
+        self.speed_y = 0
+        self.move_speed = 250
 
     def get_angle(self, mouse_position):
         delta_y = mouse_position[1] - self.pos.y
@@ -25,7 +26,6 @@ class Player(pygame.sprite.Sprite):
     def rotate_image(self):
         base_image = self.reload_image if self.is_reloading else self.org_image
         self.image = pygame.transform.rotate(base_image, self.angle)
-
         self.rect = self.image.get_rect(center=(int(self.pos.x), int(self.pos.y)))
 
     def start_reload(self):
@@ -39,25 +39,16 @@ class Player(pygame.sprite.Sprite):
             return True
         return False
 
-        
-       
-
-    def update(self, dt, mouse_pos):
-        if self.is_reloading:
-            self.reload_timer -= dt
-        self.angle = self.get_angle(mouse_pos)
-        self.rotate_image()
-        
-    def move(self,event):
+    def move(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_w:
-                self.speed_y = -2 
+                self.speed_y = -1
             elif event.key == pygame.K_s:
-                self.speed_y = 2
+                self.speed_y = 1
             elif event.key == pygame.K_a:
-                self.speed_x = -2
+                self.speed_x = -1
             elif event.key == pygame.K_d:
-                self.speed_x = 2
+                self.speed_x = 1
 
         elif event.type == pygame.KEYUP:
             if event.key in (pygame.K_w, pygame.K_s):
@@ -65,5 +56,10 @@ class Player(pygame.sprite.Sprite):
             elif event.key in (pygame.K_a, pygame.K_d):
                 self.speed_x = 0
 
-    def draw(self,screen):
-        screen.blit(self.image,self.rect)
+    def update(self, dt, mouse_pos):
+        if self.is_reloading:
+            self.reload_timer -= dt
+        self.pos.x += self.speed_x * self.move_speed * dt
+        self.pos.y += self.speed_y * self.move_speed * dt
+        self.angle = self.get_angle(mouse_pos)
+        self.rotate_image()
