@@ -18,7 +18,6 @@ bullets_group = pygame.sprite.Group()
 bullets = 9
 bonus_bullet = 0
 BULLET_SPEED = 600 
-
 running = True 
 while running: 
     dt = clock.tick(60) / 1000.0 
@@ -32,9 +31,7 @@ while running:
         if event.type == pygame.QUIT: 
             pygame.quit() 
             sys.exit() 
-            
-        player.handle_event(event)
-            
+        player.move(event)    
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1: 
             if bullets > 0 and not player.is_reloading:
                 player_x, player_y = player.rect.centerx, player.rect.centery
@@ -58,6 +55,7 @@ while running:
             if event.key == pygame.K_r:
                 player.start_reload()
                 #play reload sound
+        
 
     
     
@@ -67,5 +65,5 @@ while running:
     player.update(dt, absolute_mouse_tuple)
     bullets_group.update(dt)
     bullets_group.draw(screen)
-    screen.blit(player.image, (player.rect.x, player.rect.y))
+    screen.blit(player.image,(player.rect.x, player.rect.y))
     pygame.display.flip()
