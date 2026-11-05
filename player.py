@@ -49,23 +49,21 @@ class Player(pygame.sprite.Sprite):
         self.rotate_image()
         
     def move(self,event):
-        self.speed_x=0
-        self.speed_y=0
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_w:
-                self.speed_y = 2  
+                self.speed_y = -2 
             elif event.key == pygame.K_s:
-                self.speed_y = -2
+                self.speed_y = 2
             elif event.key == pygame.K_a:
                 self.speed_x = -2
             elif event.key == pygame.K_d:
                 self.speed_x = 2
 
-            if event.type == pygame.KEYUP:
-                if event.key in (pygame.K_w, pygame.K_s):
-                    self.speed_y = 0 
-                elif event.key in (pygame.K_a, pygame.K_d):
-                    self.speed_x = 0
-            
+        elif event.type == pygame.KEYUP:
+            if event.key in (pygame.K_w, pygame.K_s):
+                self.speed_y = 0
+            elif event.key in (pygame.K_a, pygame.K_d):
+                self.speed_x = 0
+
     def draw(self,screen):
         screen.blit(self.image,self.rect)
