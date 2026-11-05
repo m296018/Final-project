@@ -15,7 +15,7 @@ class Player(pygame.sprite.Sprite):
         self.reload_timer = 0
         self.speed_x = 0
         self.speed_y = 0
-        self.move_speed = 250
+        self.move_speed = 150
 
     def get_angle(self, mouse_position):
         delta_y = mouse_position[1] - self.pos.y
@@ -42,13 +42,13 @@ class Player(pygame.sprite.Sprite):
     def move(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_w:
-                self.speed_y = -1
+                self.speed_y = -2
             elif event.key == pygame.K_s:
-                self.speed_y = 1
+                self.speed_y = 2
             elif event.key == pygame.K_a:
-                self.speed_x = -1
+                self.speed_x = -2
             elif event.key == pygame.K_d:
-                self.speed_x = 1
+                self.speed_x = 2
 
         elif event.type == pygame.KEYUP:
             if event.key in (pygame.K_w, pygame.K_s):
