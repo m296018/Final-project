@@ -10,5 +10,4 @@ class zombie(pygame.sprite.Sprite):
         self.image = self.org_image
 
 
-
     

@@ -1,23 +1,32 @@
 import pygame
 from player import *
 from bullet import *
+from world_map import *
 import sys
 import math
 
 pygame.init()
 clock = pygame.time.Clock() 
-screen = pygame.display.set_mode((640,640))
-player = Player((300,300))
-bullets_group = pygame.sprite.Group()
+SCREEN_WIDTH = 1260
+SCREEN_HEIGHT = 726
 
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption("Surviver")
+player = Player((630,363))
+bullets_group = pygame.sprite.Group()
+#import sounds(shooting,reload,zombie)
 bullets = 9
 bonus_bullet = 0
-BULLET_SPEED = 10
+BULLET_SPEED = 600 
 
 running = True 
 while running: 
     dt = clock.tick(60) / 1000.0 
     mouse_pos = pygame.mouse.get_pos()
+    
+    absolute_mouse_x = mouse_pos[0]
+    absolute_mouse_y = mouse_pos[1]
+    absolute_mouse_tuple = (absolute_mouse_x, absolute_mouse_y)
     
     for event in pygame.event.get(): 
         if event.type == pygame.QUIT: 
@@ -28,30 +37,35 @@ while running:
             
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1: 
             if bullets > 0 and not player.is_reloading:
-                cursor_x, cursor_y = mouse_pos
                 player_x, player_y = player.rect.centerx, player.rect.centery
-                angle = math.atan2(cursor_y - player_y, cursor_x - player_x) 
+                
+                angle = math.atan2(absolute_mouse_y - player_y, absolute_mouse_x - player_x) 
                 barrel_length = 20
                 spawn_x = player_x + math.cos(angle) * barrel_length
                 spawn_y = player_y + math.sin(angle) * barrel_length
+                
                 vx = math.cos(angle) * BULLET_SPEED 
                 vy = math.sin(angle) * BULLET_SPEED 
+                
                 new_bullet = Bullet((spawn_x, spawn_y), vx, vy)
                 bullets_group.add(new_bullet)
+                #play shooting sound
                 bullets -= 1
                 
-            elif bullets <= 0 and not player.is_reloading:
+            elif (bullets <= 0 and not player.is_reloading):
                 player.start_reload()
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_r:
+                player.start_reload()
+                #play reload sound
 
-    player.update(dt, mouse_pos) 
-    bullets_group.update()
+    
     
     if player.is_reloading and player.check_reload_complete():
-        bullets = 9 + bonus_bullet
-
-    screen.fill((255,255,255))
-    
-    bullets_group.draw(screen) 
-    player.draw(screen)
-    
+        bullets = 9 + bonus_bullet    
+    screen.fill((0, 0, 0))
+    player.update(dt, absolute_mouse_tuple)
+    bullets_group.update(dt)
+    bullets_group.draw(screen)
+    screen.blit(player.image, (player.rect.x, player.rect.y))
     pygame.display.flip()

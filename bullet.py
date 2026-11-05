@@ -1,7 +1,9 @@
+
 import pygame
 import math
 
 BULLET_SPEED = 5
+
 class Bullet(pygame.sprite.Sprite):
     def __init__(self, position, vx, vy):
         super().__init__()
@@ -18,16 +20,13 @@ class Bullet(pygame.sprite.Sprite):
         
     def draw(self, screen):
         screen.blit(self.image, self.rect)
-        #shooting sound
+        
     def handle_event(self, event):
         pass
 
-    def update(self):
-        self.vy
-        self.x += self.vx
-        self.y += self.vy
-        self.rect.centerx = int(self.x)
-        self.rect.centery = int(self.y)
-        if self.rect.right < 0 or self.rect.left > 640 or self.rect.bottom < 0 or self.rect.top > 640:
+    def update(self, dt=0.016):
+        self.x += self.vx * dt
+        self.y += self.vy * dt
+        self.rect.center = (int(self.x), int(self.y))
+        if self.rect.right < 0 or self.rect.left > 1920 or self.rect.bottom < 0 or self.rect.top > 1920:
             self.kill()
-
