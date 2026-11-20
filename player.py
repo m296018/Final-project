@@ -6,6 +6,7 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.org_image = pygame.image.load("robot1_gun.png")
         self.reload_image = pygame.image.load("robot1_reload.png")
+        self.damaged_image = pygame.image.load("damaged_player.png")
         self.image = self.org_image
         self.rect = self.image.get_rect(center=position)
         self.pos = pygame.math.Vector2(position)
@@ -63,3 +64,14 @@ class Player(pygame.sprite.Sprite):
         self.pos.y += self.speed_y * self.move_speed * dt
         self.angle = self.get_angle(mouse_pos)
         self.rotate_image()
+   # def damaged(self):
+     #   if not self.is_damaged:
+        #    self.is_damaged = True
+    #def add_health(self):
+       # if self.is_damaged:
+         #   self.is_damaged=False
+    def add_bullet(self):
+        bullet+=1
+        
+        
+            

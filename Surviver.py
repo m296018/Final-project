@@ -4,8 +4,10 @@ from bullet import *
 from world_map import *
 import sys
 import math
+from zombie import*
 
 pygame.init()
+pygame.mixer.init()
 clock = pygame.time.Clock() 
 SCREEN_WIDTH = 1260
 SCREEN_HEIGHT = 726
@@ -14,6 +16,10 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Surviver")
 player = Player((630,363))
 bullets_group = pygame.sprite.Group()
+zombie_group=pygame.sprite.Group()
+zombie_spawner = pygame.USEREVENT + 1
+pygame.time.set_timer(zombie_spawner, 2000) 
+
 #import sounds(shooting,reload,zombie)
 bullets = 9
 bonus_bullet = 0
@@ -55,15 +61,20 @@ while running:
             if event.key == pygame.K_r:
                 player.start_reload()
                 #play reload sound
-        
-
-    
+        if event.type == zombie_spawner:
+            new_zombie = spawn_zombie(SCREEN_WIDTH, SCREEN_HEIGHT)
+            zombie_group.add(new_zombie)
     
     if player.is_reloading and player.check_reload_complete():
-        bullets = 9 + bonus_bullet    
+        bullets = 9 + bonus_bullet
+    for zombie in zombie_group:
+        zombie.move(player.rect.center, dt)
     screen.fill((0, 0, 0))
     player.update(dt, absolute_mouse_tuple)
     bullets_group.update(dt)
     bullets_group.draw(screen)
+    zombie_group.update(dt)
+    zombie_group.draw(screen)
     screen.blit(player.image,(player.rect.x, player.rect.y))
+    
     pygame.display.flip()
