@@ -41,15 +41,27 @@ class Player(pygame.sprite.Sprite):
         return False
 
     def move(self, event):
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_w:
-                self.speed_y = -2
-            elif event.key == pygame.K_s:
-                self.speed_y = 2
-            elif event.key == pygame.K_a:
-                self.speed_x = -2
-            elif event.key == pygame.K_d:
-                self.speed_x = 2
+            for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
+                    player.moving_right = True
+                elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
+                    player.moving_left = True
+                elif event.key == pygame.K_UP or event.key == pygame.K_w:
+                    player.moving_up = True
+                elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
+                    player.moving_down = True
+            elif event.type == pygame.KEYUP:
+                if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
+                    player.moving_right = False
+                elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
+                    player.moving_left = False
+                elif event.key == pygame.K_UP or event.key == pygame.K_w:
+                    player.moving_up = False
+                elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
+                    player.moving_down = False
 
         elif event.type == pygame.KEYUP:
             if event.key in (pygame.K_w, pygame.K_s):

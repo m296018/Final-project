@@ -11,7 +11,7 @@ pygame.mixer.init()
 clock = pygame.time.Clock() 
 SCREEN_WIDTH = 1260
 SCREEN_HEIGHT = 726
-
+kills=0
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Surviver")
 player = Player((630,363))
@@ -74,6 +74,8 @@ while running:
     bullets_group.update(dt)
     bullets_group.draw(screen)
     zombie_group.update(dt)
+    kill = pygame.sprite.groupcollide(zombie_group, bullets_group, True, True)
+    kills += len(kill)
     zombie_group.draw(screen)
     screen.blit(player.image,(player.rect.x, player.rect.y))
     
