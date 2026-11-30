@@ -17,7 +17,10 @@ class Player(pygame.sprite.Sprite):
         self.speed_x = 0
         self.speed_y = 0
         self.move_speed = 150
-
+        self.moving_right = False
+        self.moving_left = False
+        self.moving_up = False      
+        self.moving_down = False
     def get_angle(self, mouse_position):
         delta_y = mouse_position[1] - self.pos.y
         delta_x = mouse_position[0] - self.pos.x
@@ -41,37 +44,31 @@ class Player(pygame.sprite.Sprite):
         return False
 
     def move(self, event):
-            for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
-                    player.moving_right = True
-                elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
-                    player.moving_left = True
-                elif event.key == pygame.K_UP or event.key == pygame.K_w:
-                    player.moving_up = True
-                elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
-                    player.moving_down = True
-            elif event.type == pygame.KEYUP:
-                if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
-                    player.moving_right = False
-                elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
-                    player.moving_left = False
-                elif event.key == pygame.K_UP or event.key == pygame.K_w:
-                    player.moving_up = False
-                elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
-                    player.moving_down = False
+        if event.type == pygame.KEYDOWN:                         
+            if event.key == pygame.K_d:
+                self.moving_right = True                         
+            elif event.key == pygame.K_a:                        
+                self.moving_left = True                          
+            elif event.key == pygame.K_w:                        
+                self.moving_up = True                            
+            elif event.key == pygame.K_s:                        
+                self.moving_down = True
 
         elif event.type == pygame.KEYUP:
-            if event.key in (pygame.K_w, pygame.K_s):
-                self.speed_y = 0
-            elif event.key in (pygame.K_a, pygame.K_d):
-                self.speed_x = 0
+            if event.key == pygame.K_d:                          
+                self.moving_right = False                        
+            elif event.key == pygame.K_a:                        
+                self.moving_left = False                         
+            elif event.key == pygame.K_w:                        
+                self.moving_up = False                           
+            elif event.key == pygame.K_s:
+                self.moving_down = False 
 
     def update(self, dt, mouse_pos):
         if self.is_reloading:
             self.reload_timer -= dt
+        self.speed_x = int(self.moving_right) - int(self.moving_left)
+        self.speed_y = int(self.moving_down) - int(self.moving_up)
         self.pos.x += self.speed_x * self.move_speed * dt
         self.pos.y += self.speed_y * self.move_speed * dt
         self.angle = self.get_angle(mouse_pos)
