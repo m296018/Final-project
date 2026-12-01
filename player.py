@@ -68,11 +68,19 @@ class Player(pygame.sprite.Sprite):
             elif event.key == pygame.K_s:
                 self.moving_down = False 
 
-    def update(self, dt, mouse_pos):
+    def update(self, dt, mouse_pos,screen_width=1260, screen_height=726):
         if self.is_reloading:
             self.reload_timer -= dt
         self.speed_x = int(self.moving_right) - int(self.moving_left)
         self.speed_y = int(self.moving_down) - int(self.moving_up)
+        if self.speed_x < 0 and self.pos.x <= self.rect.width / 2:
+            self.speed_x = 0
+        elif self.speed_x > 0 and self.pos.x >= screen_width - self.rect.width / 2:
+            self.speed_x = 0
+        if self.speed_y < 0 and self.pos.y <= self.rect.height / 2:
+            self.speed_y = 0
+        elif self.speed_y > 0 and self.pos.y >= screen_height - self.rect.height / 2:
+            self.speed_y = 0
         self.pos.x += self.speed_x * self.move_speed * dt
         self.pos.y += self.speed_y * self.move_speed * dt
         self.angle = self.get_angle(mouse_pos)

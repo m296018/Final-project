@@ -6,6 +6,7 @@ import sys
 import math
 from zombie import*
 from Health_bar import *
+from utilitys import *
 pygame.init()
 pygame.mixer.init()
 clock = pygame.time.Clock() 
@@ -22,10 +23,28 @@ pygame.time.set_timer(zombie_spawner, 2000)
 player = Player((630, 363))
 health_bar = HealthBar(screen, player)
 #import sounds(shooting,reload,zombie)
+
 bullets = 9
 bonus_bullet = 0
 BULLET_SPEED = 600 
-running = True 
+running = True
+def quit_game():
+    pygame.quit()
+    sys.exit()
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+
+    color = (1, 200, 220)
+    screen.fill(color)
+    screen.blit(big_text, big_text_rect)
+    screen.blit(text, text_rect)
+    pygame.display.flip()
+    clock.tick(60)
+running=True
 while running: 
     dt = clock.tick(60) / 1000.0 
     mouse_pos = pygame.mouse.get_pos()
@@ -85,3 +104,23 @@ while running:
     screen.blit(player.image,(player.rect.x, player.rect.y))
     health_bar.draw()
     pygame.display.flip()
+end_score_text, end_score_text_rect = get_end_score(kills)
+running=True    
+while running:
+    
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            quit_game()
+
+    
+    screen.fill((240, 1, 1))
+    screen.blit(end_big_text, end_big_text_rect)
+    screen.blit(end_text, end_text_rect)
+    screen.blit(end_score_text, end_score_text_rect)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()
