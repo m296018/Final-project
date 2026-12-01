@@ -5,7 +5,7 @@ from world_map import *
 import sys
 import math
 from zombie import*
-
+from Health_bar import *
 pygame.init()
 pygame.mixer.init()
 clock = pygame.time.Clock() 
@@ -19,7 +19,8 @@ bullets_group = pygame.sprite.Group()
 zombie_group=pygame.sprite.Group()
 zombie_spawner = pygame.USEREVENT + 1
 pygame.time.set_timer(zombie_spawner, 2000) 
-
+player = Player((630, 363))
+health_bar = HealthBar(screen, player)
 #import sounds(shooting,reload,zombie)
 bullets = 9
 bonus_bullet = 0
@@ -74,9 +75,13 @@ while running:
     bullets_group.update(dt)
     bullets_group.draw(screen)
     zombie_group.update(dt)
+    if pygame.sprite.spritecollide(player, zombie_group, False):
+        player.take_damage()
+    if player.hp <= 0:
+        running = False
     kill = pygame.sprite.groupcollide(zombie_group, bullets_group, True, True)
     kills += len(kill)
     zombie_group.draw(screen)
     screen.blit(player.image,(player.rect.x, player.rect.y))
-    
+    health_bar.draw()
     pygame.display.flip()

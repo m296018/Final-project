@@ -21,6 +21,11 @@ class Player(pygame.sprite.Sprite):
         self.moving_left = False
         self.moving_up = False      
         self.moving_down = False
+        self.max_hp = 2
+        self.hp = self.max_hp
+        self.is_damaged = False
+        self.invuln_timer = 0
+        self.invuln_duration = 1.0
     def get_angle(self, mouse_position):
         delta_y = mouse_position[1] - self.pos.y
         delta_x = mouse_position[0] - self.pos.x
@@ -53,7 +58,6 @@ class Player(pygame.sprite.Sprite):
                 self.moving_up = True                            
             elif event.key == pygame.K_s:                        
                 self.moving_down = True
-
         elif event.type == pygame.KEYUP:
             if event.key == pygame.K_d:                          
                 self.moving_right = False                        
@@ -73,14 +77,21 @@ class Player(pygame.sprite.Sprite):
         self.pos.y += self.speed_y * self.move_speed * dt
         self.angle = self.get_angle(mouse_pos)
         self.rotate_image()
-   # def damaged(self):
-     #   if not self.is_damaged:
-        #    self.is_damaged = True
-    #def add_health(self):
-       # if self.is_damaged:
-         #   self.is_damaged=False
+        if self.invuln_timer > 0:
+            self.invuln_timer -= dt
     def add_bullet(self):
         bullet+=1
-        
+    def take_damage(self):
+        if self.invuln_timer <= 0 and self.hp > 0:
+            self.hp -= 1
+            self.invuln_timer = self.invuln_duration
+            if self.hp == 1:
+                self.is_damaged = True
+
+    def add_health(self):
+        if self.hp < self.max_hp:
+            self.hp += 1
+            if self.hp == self.max_hp:
+                self.is_damaged = False
         
             
