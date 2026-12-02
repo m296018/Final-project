@@ -87,8 +87,7 @@ class Player(pygame.sprite.Sprite):
         self.rotate_image()
         if self.invuln_timer > 0:
             self.invuln_timer -= dt
-    def add_bullet(self):
-        bullet+=1
+
     def take_damage(self):
         if self.invuln_timer <= 0 and self.hp > 0:
             self.hp -= 1

@@ -28,20 +28,22 @@ bullets = 9
 bonus_bullet = 0
 BULLET_SPEED = 600 
 running = True
-def quit_game():
-    pygame.quit()
-    sys.exit()
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            quit_game()
+            pygame.quit()
+            sys.exit()
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             running = False
-
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            pygame.quit()
+            sys.exit()
     color = (1, 200, 220)
     screen.fill(color)
     screen.blit(big_text, big_text_rect)
     screen.blit(text, text_rect)
+    screen.blit(quit_text,quit_text_rect)
     pygame.display.flip()
     clock.tick(60)
 running=True
@@ -110,10 +112,11 @@ while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            quit_game()
+            pygame.quit()
+            sys.exit()
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            quit_game()
-
+            pygame.quit()
+            sys.exit()
     
     screen.fill((240, 1, 1))
     screen.blit(end_big_text, end_big_text_rect)
