@@ -39,6 +39,13 @@ def spawn_zombie(screen_width, screen_height):
         spawn_y = random.randint(screen_height + 20, screen_height + 60)
         
     return Zombie(spawn_x, spawn_y)
+    
+def spawn_wave(wave_number, screen_width, screen_height):
+    wave_group = pygame.sprite.Group()
+    zombie_count = 3 + (wave_number * 2)
+    for zombie in range(zombie_count):
+        wave_group.add(spawn_zombie(screen_width, screen_height))
+    return wave_group
 
 
         

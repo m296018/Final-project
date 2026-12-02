@@ -18,8 +18,8 @@ pygame.display.set_caption("Surviver")
 player = Player((630,363))
 bullets_group = pygame.sprite.Group()
 zombie_group=pygame.sprite.Group()
-zombie_spawner = pygame.USEREVENT + 1
-pygame.time.set_timer(zombie_spawner, 2000) 
+wave = 1
+zombie_group = spawn_wave(wave, SCREEN_WIDTH, SCREEN_HEIGHT)
 player = Player((630, 363))
 health_bar = HealthBar(screen, player)
 world_map = WorldMap(SCREEN_WIDTH, SCREEN_HEIGHT)
@@ -84,9 +84,6 @@ while running:
             if event.key == pygame.K_r:
                 player.start_reload()
                 #play reload sound
-        if event.type == zombie_spawner:
-            new_zombie = spawn_zombie(SCREEN_WIDTH, SCREEN_HEIGHT)
-            zombie_group.add(new_zombie)
     
     if player.is_reloading and player.check_reload_complete():
         bullets = 9 + bonus_bullet
@@ -103,6 +100,10 @@ while running:
         running = False
     kill = pygame.sprite.groupcollide(zombie_group, bullets_group, True, True)
     kills += len(kill)
+    if not zombie_group:
+        bullets_group.empty()
+        wave += 1
+        zombie_group = spawn_wave(wave, SCREEN_WIDTH, SCREEN_HEIGHT)
     zombie_group.draw(screen)
     screen.blit(player.image,(player.rect.x, player.rect.y))
     health_bar.draw()
