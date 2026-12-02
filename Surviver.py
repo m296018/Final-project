@@ -1,7 +1,7 @@
 import pygame
 from player import *
 from bullet import *
-from world_map import *
+
 import sys
 import math
 from zombie import*
@@ -22,8 +22,10 @@ wave = 1
 zombie_group = spawn_wave(wave, SCREEN_WIDTH, SCREEN_HEIGHT)
 player = Player((630, 363))
 health_bar = HealthBar(screen, player)
-world_map = WorldMap(SCREEN_WIDTH, SCREEN_HEIGHT)
 #import sounds(shooting,reload,zombie)
+bg_image = pygame.image.load("field_bg.png").convert()
+bg_image = pygame.transform.scale(bg_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
+
 
 bullets = 9
 bonus_bullet = 0
@@ -49,7 +51,7 @@ while running:
     clock.tick(60)
 running=True
 while running: 
-    dt = clock.tick(60) / 1000.0 
+    dt = clock.tick(60) / 1000.0 #making the clock run in secounds and resets every secound
     mouse_pos = pygame.mouse.get_pos()
     
     absolute_mouse_x = mouse_pos[0]
@@ -65,12 +67,12 @@ while running:
             if bullets > 0 and not player.is_reloading:
                 player_x, player_y = player.rect.centerx, player.rect.centery
                 
-                angle = math.atan2(absolute_mouse_y - player_y, absolute_mouse_x - player_x) 
+                angle = math.atan2(absolute_mouse_y - player_y, absolute_mouse_x - player_x) # this is finding where the player is looking 
                 barrel_length = 20
-                spawn_x = player_x + math.cos(angle) * barrel_length
-                spawn_y = player_y + math.sin(angle) * barrel_length
+                spawn_x = player_x + math.cos(angle) * barrel_length   #this spawns the bullets infront of the gun so that it doesnt spawn on top of the gun or in the player
+                spawn_y = player_y + math.sin(angle) * barrel_length   #aslo spawns it in the dirction the gun is pointed
                 
-                vx = math.cos(angle) * BULLET_SPEED 
+                vx = math.cos(angle) * BULLET_SPEED # the speed and direction of the bullet
                 vy = math.sin(angle) * BULLET_SPEED 
                 
                 new_bullet = Bullet((spawn_x, spawn_y), vx, vy)
@@ -89,7 +91,7 @@ while running:
         bullets = 9 + bonus_bullet
     for zombie in zombie_group:
         zombie.move(player.rect.center, dt)
-    world_map.draw(screen)
+    screen.blit(bg_image, (0, 0))
     player.update(dt, absolute_mouse_tuple)
     bullets_group.update(dt)
     bullets_group.draw(screen)

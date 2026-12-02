@@ -21,12 +21,10 @@ class Bullet(pygame.sprite.Sprite):
     def draw(self, screen):
         screen.blit(self.image, self.rect)
         
-    def handle_event(self, event):
-        pass
 
     def update(self, dt=0.016):
-        self.x += self.vx * dt
-        self.y += self.vy * dt
+        self.x += self.vx * dt      #dt=0.016 because 1/60= 0.016 so it checks the bullet every frame 
+        self.y += self.vy * dt      # self.vy * dt makes sure that the bullet keeps moving per frame
         self.rect.center = (int(self.x), int(self.y))
         if self.rect.right < 0 or self.rect.left > 1920 or self.rect.bottom < 0 or self.rect.top > 1920:
-            self.kill()
+            self.kill() # makes it to where it kills itself after it leaves the screen

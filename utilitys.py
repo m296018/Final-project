@@ -18,7 +18,7 @@ big_text_rect.center = (630, 363)
 end_text_rect.center = (630, 443)
 end_big_text_rect.center = (630, 363)
 quit_text_rect.center=(630,443)
-def get_end_score(kills):
+def get_end_score(kills): # takes the kills veriable from my other file so I can use it here and push it back
     end_score_text = myfont_small.render(f'You got {kills} Kills!', True, (0, 0, 0))
     end_score_text_rect = end_score_text.get_rect(center=(630, 403))
     return end_score_text, end_score_text_rect
