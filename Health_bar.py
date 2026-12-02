@@ -20,13 +20,13 @@ class HealthBar:
         fill_width = int(self.width * health_ratio)
         self.health_rect = pygame.Rect(self.rect.left, self.rect.top, fill_width, self.height)
         if self.player.hp == self.player.max_hp:
-            self.fill_color = self.healthy_color
+            self.fill_color = self.healthy_color    #makes the whole bar red when at full health
         else:
-            self.fill_color = self.damaged_color
+            self.fill_color = self.damaged_color # makes the bar red when damaged
 
     def draw(self):
         self.prep_health()
         pygame.draw.rect(self.screen, self.bg_color, self.rect)
         if self.player.hp > 0:
-            pygame.draw.rect(self.screen, self.fill_color, self.health_rect)
-        pygame.draw.rect(self.screen, self.border_color, self.rect, 2)
+            pygame.draw.rect(self.screen, self.fill_color, self.health_rect) #draws the health which is dependent on damage 
+        pygame.draw.rect(self.screen, self.border_color, self.rect, 2) # this draws the boarders and back rounds
