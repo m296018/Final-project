@@ -22,6 +22,7 @@ zombie_spawner = pygame.USEREVENT + 1
 pygame.time.set_timer(zombie_spawner, 2000) 
 player = Player((630, 363))
 health_bar = HealthBar(screen, player)
+world_map = WorldMap(SCREEN_WIDTH, SCREEN_HEIGHT)
 #import sounds(shooting,reload,zombie)
 
 bullets = 9
@@ -91,7 +92,7 @@ while running:
         bullets = 9 + bonus_bullet
     for zombie in zombie_group:
         zombie.move(player.rect.center, dt)
-    screen.fill((0, 0, 0))
+    world_map.draw(screen)
     player.update(dt, absolute_mouse_tuple)
     bullets_group.update(dt)
     bullets_group.draw(screen)
