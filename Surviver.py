@@ -25,8 +25,8 @@ health_bar = HealthBar(screen, player)
 #import sounds(shooting,reload,zombie)
 bg_image = pygame.image.load("field_bg.png").convert()
 bg_image = pygame.transform.scale(bg_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
-
-
+start_bg = pygame.image.load("start_menu_bg.png").convert()
+start_bg  = pygame.transform.scale(start_bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
 bullets = 9
 bonus_bullet = 0
 BULLET_SPEED = 600 
@@ -42,8 +42,7 @@ while running:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             pygame.quit()
             sys.exit()
-    color = (1, 200, 220)
-    screen.fill(color)
+    screen.blit(start_bg, (0, 0))
     screen.blit(big_text, big_text_rect)
     screen.blit(text, text_rect)
     screen.blit(quit_text,quit_text_rect)
